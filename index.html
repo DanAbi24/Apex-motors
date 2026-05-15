@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APEX — Automotive Excellence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a class="nav-logo" href="#">APEX</a>
+      <ul class="nav-links">
+        <li><a href="#fleet">Fleet</a></li>
+        <li><a href="#featured">Featured</a></li>
+        <li><a href="#specs">Specs</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="nav-cta">Book a Test Drive</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#fleet" class="mob-link">Fleet</a></li>
+      <li><a href="#featured" class="mob-link">Featured</a></li>
+      <li><a href="#specs" class="mob-link">Specs</a></li>
+      <li><a href="#contact" class="mob-link">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <img src="images/lamborghini.jpg" alt="Lamborghini Terzo Millennio" class="hero-img active" data-index="0" />
+      <img src="images/ferrari.jpg" alt="Ferrari 296 Speciale" class="hero-img" data-index="1" />
+      <img src="images/brabus.jpg" alt="Brabus 900" class="hero-img" data-index="2" />
+      <div class="hero-overlay"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-tag" id="heroTag">CONCEPT / ELECTRIC</div>
+      <h1 class="hero-title" id="heroTitle">
+        <span class="hero-line">TERZO</span>
+        <span class="hero-line">MILLENNIO</span>
+      </h1>
+      <p class="hero-sub" id="heroSub">The future of Lamborghini — a vision beyond combustion</p>
+      <div class="hero-actions">
+        <a href="#featured" class="btn-primary">Explore Fleet</a>
+        <a href="#" class="btn-secondary">Watch Film</a>
+      </div>
+    </div>
+
+    <!-- Hero carousel controls -->
+    <div class="hero-slides">
+      <button class="slide-dot active" data-slide="0" aria-label="Slide 1"></button>
+      <button class="slide-dot" data-slide="1" aria-label="Slide 2"></button>
+      <button class="slide-dot" data-slide="2" aria-label="Slide 3"></button>
+    </div>
+
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+
+    <!-- stat strip -->
+    <div class="hero-stats">
+      <div class="hstat"><span class="hstat-n">7</span><span class="hstat-l">Marques</span></div>
+      <div class="hstat"><span class="hstat-n">900+</span><span class="hstat-l">Horsepower</span></div>
+      <div class="hstat"><span class="hstat-n">2.1s</span><span class="hstat-l">0–60 mph</span></div>
+      <div class="hstat"><span class="hstat-n">220+</span><span class="hstat-l">Top Speed</span></div>
+    </div>
+  </section>
+
+  <!-- MARQUEE BAND -->
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee-track">
+      <span>LAMBORGHINI</span><span>·</span>
+      <span>FERRARI</span><span>·</span>
+      <span>BRABUS</span><span>·</span>
+      <span>MERCEDES-AMG</span><span>·</span>
+      <span>AUDI</span><span>·</span>
+      <span>JEEP</span><span>·</span>
+      <span>APEX MOTORS</span><span>·</span>
+      <span>LAMBORGHINI</span><span>·</span>
+      <span>FERRARI</span><span>·</span>
+      <span>BRABUS</span><span>·</span>
+      <span>MERCEDES-AMG</span><span>·</span>
+      <span>AUDI</span><span>·</span>
+      <span>JEEP</span><span>·</span>
+      <span>APEX MOTORS</span><span>·</span>
+    </div>
+  </div>
+
+  <!-- FLEET GRID -->
+  <section class="fleet" id="fleet">
+    <div class="section-header">
+      <div class="section-tag">THE COLLECTION</div>
+      <h2 class="section-title">Our Fleet</h2>
+      <p class="section-sub">Seven extraordinary machines. One uncompromising standard.</p>
+    </div>
+
+    <div class="fleet-filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="supercar">Supercar</button>
+      <button class="filter-btn" data-filter="luxury">Luxury</button>
+      <button class="filter-btn" data-filter="suv">SUV</button>
+    </div>
+
+    <div class="fleet-grid" id="fleetGrid">
+
+      <article class="car-card" data-category="supercar" data-aos>
+        <div class="card-img-wrap">
+          <img src="images/lamborghini.jpg" alt="Lamborghini Terzo Millennio" loading="lazy" />
+          <div class="card-badge">Concept</div>
+        </div>
+        <div class="card-body">
+          <div class="card-brand">Lamborghini</div>
+          <h3 class="card-name">Terzo Millennio</h3>
+          <div class="card-specs">
+            <span>Electric</span>
+            <span>~2,000 hp</span>
+            <span>Concept</span>
+          </div>
+          <a href="#" class="card-link">View Details <svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></a>
+        </div>
+      </article>
+
+      <article class="car-card" data-category="supercar" data-aos>
+        <div class="card-img-wrap">
+          <img src="images/ferrari.jpg" alt="Ferrari 296 Speciale" loading="lazy" />
+          <div class="card-badge">2025</div>
+        </div>
+        <div class="card-body">
+          <div class="card-brand">Ferrari</div>
+          <h3 class="card-name">296 Speciale</h3>
+          <div class="card-specs">
+            <span>Hybrid V6</span>
+            <span>880 hp</span>
+            <span>Targa</span>
+          </div>
+          <a href="#" class="card-link">View Details <svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></a>
+        </div>
+      </article>
+
+      <article class="car-card" data-category="luxury" data-aos>
+        <div class="card-img-wrap">
+          <img src="images/brabus.jpg" alt="Brabus 900" loading="lazy" />
+          <div class="card-badge">Limited</div>
+        </div>
+        <div class="card-body">
+          <div class="card-brand">Brabus</div>
+          <h3 class="card-name">900 Rocket</h3>
+          <div class="card-specs">
+            <span>Twin-Turbo W12</span>
+            <span>900 hp</span>
+            <span>GT Coupe</span>
+          </div>
+          <a href="#" class="card-link">View Details <svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></a>
+        </div>
+      </article>
+
+      <article class="car-card" data-category="suv" data-aos>
+        <div class="card-img-wrap">
+          <img src="images/jeep.jpg" alt="Jeep Wrangler" loading="lazy" />
+          <div class="card-badge">Off-Road</div>
+        </div>
+        <div class="card-body">
+          <div class="card-brand">Jeep</div>
+          <h3 class="card-name">Wrangler Rubicon</h3>
+          <div class="card-specs">
+            <span>V6 4x4</span>
+            <span>285 hp</span>
+            <span>SUV</span>
+          </div>
+          <a href="#" class="card-link">View Details <svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></a>
+        </div>
+      </article>
+
+      <article class="car-card" data-category="supercar" data-aos>
+        <div class="card-img-wrap">
+          <img src="images/amg.jpg" alt="Mercedes-AMG GT R" loading="lazy" />
+          <div class="card-badge">AMG</div>
+        </div>
+        <div class="card-body">
+          <div class="card-brand">Mercedes-AMG</div>
+          <h3 class="card-name">GT R</h3>
+          <div class="card-specs">
+            <span>V8 Biturbo</span>
+            <span>585 hp</span>
+            <span>Coupe</span>
+          </div>
+          <a href="#" class="card-link">View Details <svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></a>
+        </div>
+      </article>
+
+      <article class="car-card" data-category="luxury" data-aos>
+        <div class="card-img-wrap">
+          <img src="images/mercedes.jpg" alt="Mercedes-Benz E 300 AMG" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <div class="card-brand">Mercedes-Benz</div>
+          <h3 class="card-name">E 300 AMG Line</h3>
+          <div class="card-specs">
+            <span>Inline-4</span>
+            <span>258 hp</span>
+            <span>Coupe</span>
+          </div>
+          <a href="#" class="card-link">View Details <svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></a>
+        </div>
+      </article>
+
+      <article class="car-card" data-category="luxury" data-aos>
+        <div class="card-img-wrap">
+          <img src="images/audi.jpg" alt="Audi A3 Sportback" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <div class="card-brand">Audi</div>
+          <h3 class="card-name">A3 Sportback S line</h3>
+          <div class="card-specs">
+            <span>TFSI Turbo</span>
+            <span>150 hp</span>
+            <span>Hatchback</span>
+          </div>
+          <a href="#" class="card-link">View Details <svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- FEATURED / SPOTLIGHT -->
+  <section class="featured" id="featured">
+    <div class="featured-inner">
+      <div class="featured-img-col">
+        <div class="featured-img-wrap">
+          <img src="images/ferrari.jpg" alt="Ferrari 296 Speciale" />
+          <div class="featured-img-accent"></div>
+        </div>
+        <div class="featured-img-small">
+          <img src="images/brabus.jpg" alt="Brabus 900" />
+        </div>
+      </div>
+      <div class="featured-text-col">
+        <div class="section-tag">SPOTLIGHT</div>
+        <h2 class="featured-title">Ferrari<br /><em>296 Speciale</em></h2>
+        <p class="featured-desc">The pinnacle of Ferrari's hybrid revolution. The 296 Speciale wraps 880 horsepower inside a race-inspired body, channeling decades of Formula 1 heritage into an uncompromising road car experience.</p>
+        <div class="featured-specs-grid">
+          <div class="fs"><span class="fs-val">880</span><span class="fs-label">Horsepower</span></div>
+          <div class="fs"><span class="fs-val">2.9s</span><span class="fs-label">0 – 60 mph</span></div>
+          <div class="fs"><span class="fs-val">205</span><span class="fs-label">Top Speed mph</span></div>
+          <div class="fs"><span class="fs-val">V6</span><span class="fs-label">Hybrid Engine</span></div>
+        </div>
+        <div class="featured-actions">
+          <a href="#contact" class="btn-primary">Request Info</a>
+          <a href="#specs" class="btn-ghost">Full Specs</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECS COMPARISON -->
+  <section class="specs-section" id="specs">
+    <div class="section-header">
+      <div class="section-tag">PERFORMANCE</div>
+      <h2 class="section-title">By The Numbers</h2>
+    </div>
+    <div class="specs-table-wrap">
+      <table class="specs-table">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Power</th>
+            <th>0–60 mph</th>
+            <th>Top Speed</th>
+            <th>Engine</th>
+            <th>Category</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="spec-row" data-aos>
+            <td class="spec-name"><img src="images/lamborghini.jpg" alt="" /><span>Lamborghini Terzo Millennio</span></td>
+            <td><span class="bar-wrap"><span class="bar" style="--w:100%"></span></span>~2,000 hp</td>
+            <td>&lt; 2.0s</td>
+            <td>250+ mph</td>
+            <td>All-Electric</td>
+            <td><span class="cat-tag supercar">Supercar</span></td>
+          </tr>
+          <tr class="spec-row" data-aos>
+            <td class="spec-name"><img src="images/ferrari.jpg" alt="" /><span>Ferrari 296 Speciale</span></td>
+            <td><span class="bar-wrap"><span class="bar" style="--w:88%"></span></span>880 hp</td>
+            <td>2.9s</td>
+            <td>205 mph</td>
+            <td>V6 Hybrid</td>
+            <td><span class="cat-tag supercar">Supercar</span></td>
+          </tr>
+          <tr class="spec-row" data-aos>
+            <td class="spec-name"><img src="images/brabus.jpg" alt="" /><span>Brabus 900</span></td>
+            <td><span class="bar-wrap"><span class="bar" style="--w:90%"></span></span>900 hp</td>
+            <td>2.9s</td>
+            <td>220 mph</td>
+            <td>W12 Biturbo</td>
+            <td><span class="cat-tag luxury">Luxury</span></td>
+          </tr>
+          <tr class="spec-row" data-aos>
+            <td class="spec-name"><img src="images/amg.jpg" alt="" /><span>Mercedes-AMG GT R</span></td>
+            <td><span class="bar-wrap"><span class="bar" style="--w:58%"></span></span>585 hp</td>
+            <td>3.6s</td>
+            <td>198 mph</td>
+            <td>V8 Biturbo</td>
+            <td><span class="cat-tag supercar">Supercar</span></td>
+          </tr>
+          <tr class="spec-row" data-aos>
+            <td class="spec-name"><img src="images/mercedes.jpg" alt="" /><span>Mercedes E 300 AMG</span></td>
+            <td><span class="bar-wrap"><span class="bar" style="--w:26%"></span></span>258 hp</td>
+            <td>6.0s</td>
+            <td>155 mph</td>
+            <td>Inline-4</td>
+            <td><span class="cat-tag luxury">Luxury</span></td>
+          </tr>
+          <tr class="spec-row" data-aos>
+            <td class="spec-name"><img src="images/audi.jpg" alt="" /><span>Audi A3 Sportback</span></td>
+            <td><span class="bar-wrap"><span class="bar" style="--w:15%"></span></span>150 hp</td>
+            <td>8.4s</td>
+            <td>134 mph</td>
+            <td>TFSI Turbo</td>
+            <td><span class="cat-tag luxury">Luxury</span></td>
+          </tr>
+          <tr class="spec-row" data-aos>
+            <td class="spec-name"><img src="images/jeep.jpg" alt="" /><span>Jeep Wrangler Rubicon</span></td>
+            <td><span class="bar-wrap"><span class="bar" style="--w:28%"></span></span>285 hp</td>
+            <td>6.8s</td>
+            <td>112 mph</td>
+            <td>V6 4x4</td>
+            <td><span class="cat-tag suv">SUV</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FULL-BLEED PHOTO STRIP -->
+  <section class="photo-strip">
+    <div class="strip-item"><img src="images/amg.jpg" alt="AMG GT R" loading="lazy" /><div class="strip-label">AMG GT R</div></div>
+    <div class="strip-item"><img src="images/jeep.jpg" alt="Jeep Wrangler" loading="lazy" /><div class="strip-label">Wrangler Rubicon</div></div>
+    <div class="strip-item"><img src="images/audi.jpg" alt="Audi A3" loading="lazy" /><div class="strip-label">A3 Sportback</div></div>
+  </section>
+
+  <!-- CONTACT / CTA -->
+  <section class="contact-section" id="contact">
+    <div class="contact-inner">
+      <div class="contact-text">
+        <div class="section-tag">GET IN TOUCH</div>
+        <h2 class="contact-title">Ready to Drive<br />Something<br /><em>Extraordinary?</em></h2>
+        <p class="contact-desc">Our specialists are ready to match you with the perfect machine. Book a private viewing or arrange a test drive today.</p>
+        <div class="contact-info">
+          <div class="ci"><span class="ci-label">Phone</span><span class="ci-val">+1 (800) APEX-CAR</span></div>
+          <div class="ci"><span class="ci-label">Email</span><span class="ci-val">hello@apexmotors.com</span></div>
+          <div class="ci"><span class="ci-label">Hours</span><span class="ci-val">Mon–Sat, 9am – 7pm</span></div>
+        </div>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <div class="form-group">
+          <label for="fname">First Name</label>
+          <input type="text" id="fname" placeholder="John" required />
+        </div>
+        <div class="form-group">
+          <label for="lname">Last Name</label>
+          <input type="text" id="lname" placeholder="Doe" required />
+        </div>
+        <div class="form-group form-full">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="john@example.com" required />
+        </div>
+        <div class="form-group form-full">
+          <label for="interest">I'm interested in</label>
+          <select id="interest">
+            <option value="">Select a vehicle...</option>
+            <option>Lamborghini Terzo Millennio</option>
+            <option>Ferrari 296 Speciale</option>
+            <option>Brabus 900</option>
+            <option>Mercedes-AMG GT R</option>
+            <option>Mercedes E 300 AMG Line</option>
+            <option>Audi A3 Sportback</option>
+            <option>Jeep Wrangler Rubicon</option>
+          </select>
+        </div>
+        <div class="form-group form-full">
+          <label for="msg">Message</label>
+          <textarea id="msg" rows="4" placeholder="Tell us how we can help..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary form-submit">Send Enquiry</button>
+        <div class="form-success" id="formSuccess">✓ Message sent! We'll be in touch shortly.</div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo">APEX</span>
+        <p>Curating the world's finest automobiles for discerning drivers since 2010.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="YouTube">YT</a>
+          <a href="#" aria-label="Twitter/X">X</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Collection</h4>
+        <ul>
+          <li><a href="#">Supercars</a></li>
+          <li><a href="#">Luxury GT</a></li>
+          <li><a href="#">SUVs</a></li>
+          <li><a href="#">Electric</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Test Drives</a></li>
+          <li><a href="#">Private Viewings</a></li>
+          <li><a href="#">Concierge</a></li>
+          <li><a href="#">Finance</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 APEX Motors. All rights reserved.</span>
+      <span>Privacy Policy · Terms of Use</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
