@@ -46,9 +46,33 @@ document.addEventListener('DOMContentLoaded', () => {
   // ── NAVBAR ────────────────────────────────────
   const navbar = document.getElementById('navbar');
 
-  window.addEventListener('scroll', () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 60);
-  }, { passive: true });
+  const stops = [...navbar.querySelectorAll('.nav-links a')].map(link => ({
+    link, section: document.querySelector(link.hash)
+  }));
+  let activeStop;
+  let scheduled = false;
+  function updateDrive() {
+    scheduled = false;
+    const distance = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    const progress = Math.min(1, Math.max(0, scrollY / distance));
+    const current = stops.filter(stop => stop.section.getBoundingClientRect().top <= innerHeight * .35).pop();
+    navbar.style.setProperty('--journey', progress);
+    navbar.classList.toggle('scrolled', scrollY > 60);
+    if (current !== activeStop) {
+      activeStop?.link.removeAttribute('aria-current');
+      current?.link.setAttribute('aria-current', 'location');
+      activeStop = current;
+    }
+  }
+  function scheduleDrive() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(updateDrive);
+  }
+  window.addEventListener('scroll', scheduleDrive, { passive: true });
+  window.addEventListener('resize', scheduleDrive);
+  new ResizeObserver(scheduleDrive).observe(document.body);
+  updateDrive();
 
 
   // ── MOBILE MENU ───────────────────────────────
@@ -264,7 +288,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ── SMOOTH ANCHOR SCROLL ──────────────────────
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', e => {
-      const target = document.querySelector(anchor.getAttribute('href'));
+      const target = document.querySelector(anchor.hash || '#hero');
       if (!target) return;
       e.preventDefault();
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });

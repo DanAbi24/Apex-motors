@@ -7,7 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="preload" as="image" href="images/lamborghini.webp" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css?v=drive2" />
 </head>
 <body>
 
@@ -30,6 +31,16 @@
         <span></span><span></span><span></span>
       </button>
     </div>
+    <div class="drive-line" aria-hidden="true">
+      <span class="drive-trail"></span>
+      <svg viewBox="0 0 72 26" class="drive-car">
+        <path fill="#151515" stroke="#e3bb71" stroke-width="1.5" d="M3 8 19 6 30 2H45L56 7 68 10 70 16 66 19H4Z"/>
+        <path fill="#c8a45a" d="M23 7 31 4H43L51 8Z M4 13 62 11 48 14Z"/>
+        <path stroke="#fff5cb" stroke-width="2" d="m62 11 6 1"/>
+        <path stroke="#ec5941" stroke-width="2" d="M4 10h5"/>
+        <g fill="#080808" stroke="#f0cc8a" stroke-width="2"><circle cx="16" cy="19" r="5"/><circle cx="56" cy="19" r="5"/></g>
+      </svg>
+    </div>
   </nav>
 
   <!-- MOBILE MENU -->
@@ -45,9 +56,9 @@
   <!-- HERO -->
   <section class="hero" id="hero">
     <div class="hero-bg">
-      <img src="images/lamborghini.jpg" alt="Lamborghini Terzo Millennio" class="hero-img active" data-index="0" />
-      <img src="images/ferrari.jpg" alt="Ferrari 296 Speciale" class="hero-img" data-index="1" />
-      <img src="images/brabus.jpg" alt="Brabus 900" class="hero-img" data-index="2" />
+      <img fetchpriority="high" src="images/lamborghini.webp" alt="Lamborghini Terzo Millennio" class="hero-img active" data-index="0" />
+      <img fetchpriority="low" decoding="async" src="images/ferrari.webp" alt="Ferrari 296 Speciale" class="hero-img" data-index="1" />
+      <img fetchpriority="low" decoding="async" src="images/brabus.webp" alt="Brabus 900" class="hero-img" data-index="2" />
       <div class="hero-overlay"></div>
     </div>
 
@@ -124,7 +135,7 @@
 
       <article class="car-card" data-category="supercar" data-aos>
         <div class="card-img-wrap">
-          <img src="images/lamborghini.jpg" alt="Lamborghini Terzo Millennio" loading="lazy" />
+          <img decoding="async" src="images/lamborghini.webp" alt="Lamborghini Terzo Millennio" loading="lazy" />
           <div class="card-badge">Concept</div>
         </div>
         <div class="card-body">
@@ -141,7 +152,7 @@
 
       <article class="car-card" data-category="supercar" data-aos>
         <div class="card-img-wrap">
-          <img src="images/ferrari.jpg" alt="Ferrari 296 Speciale" loading="lazy" />
+          <img decoding="async" src="images/ferrari.webp" alt="Ferrari 296 Speciale" loading="lazy" />
           <div class="card-badge">2025</div>
         </div>
         <div class="card-body">
@@ -158,7 +169,7 @@
 
       <article class="car-card" data-category="luxury" data-aos>
         <div class="card-img-wrap">
-          <img src="images/brabus.jpg" alt="Brabus 900" loading="lazy" />
+          <img decoding="async" src="images/brabus.webp" alt="Brabus 900" loading="lazy" />
           <div class="card-badge">Limited</div>
         </div>
         <div class="card-body">
@@ -175,7 +186,7 @@
 
       <article class="car-card" data-category="suv" data-aos>
         <div class="card-img-wrap">
-          <img src="images/jeep.jpg" alt="Jeep Wrangler" loading="lazy" />
+          <img decoding="async" src="images/jeep.webp" alt="Jeep Wrangler" loading="lazy" />
           <div class="card-badge">Off-Road</div>
         </div>
         <div class="card-body">
@@ -192,7 +203,7 @@
 
       <article class="car-card" data-category="supercar" data-aos>
         <div class="card-img-wrap">
-          <img src="images/amg.jpg" alt="Mercedes-AMG GT R" loading="lazy" />
+          <img decoding="async" src="images/amg.webp" alt="Mercedes-AMG GT R" loading="lazy" />
           <div class="card-badge">AMG</div>
         </div>
         <div class="card-body">
@@ -209,7 +220,7 @@
 
       <article class="car-card" data-category="luxury" data-aos>
         <div class="card-img-wrap">
-          <img src="images/mercedes.jpg" alt="Mercedes-Benz E 300 AMG" loading="lazy" />
+          <img decoding="async" src="images/mercedes.webp" alt="Mercedes-Benz E 300 AMG" loading="lazy" />
         </div>
         <div class="card-body">
           <div class="card-brand">Mercedes-Benz</div>
@@ -225,7 +236,7 @@
 
       <article class="car-card" data-category="luxury" data-aos>
         <div class="card-img-wrap">
-          <img src="images/audi.jpg" alt="Audi A3 Sportback" loading="lazy" />
+          <img decoding="async" src="images/audi.webp" alt="Audi A3 Sportback" loading="lazy" />
         </div>
         <div class="card-body">
           <div class="card-brand">Audi</div>
@@ -247,11 +258,11 @@
     <div class="featured-inner">
       <div class="featured-img-col">
         <div class="featured-img-wrap">
-          <img src="images/ferrari.jpg" alt="Ferrari 296 Speciale" />
+          <img loading="lazy" decoding="async" src="images/ferrari.webp" alt="Ferrari 296 Speciale" />
           <div class="featured-img-accent"></div>
         </div>
         <div class="featured-img-small">
-          <img src="images/brabus.jpg" alt="Brabus 900" />
+          <img loading="lazy" decoding="async" src="images/brabus.webp" alt="Brabus 900" />
         </div>
       </div>
       <div class="featured-text-col">
@@ -292,7 +303,7 @@
         </thead>
         <tbody>
           <tr class="spec-row" data-aos>
-            <td class="spec-name"><img src="images/lamborghini.jpg" alt="" /><span>Lamborghini Terzo Millennio</span></td>
+            <td class="spec-name"><img loading="lazy" decoding="async" src="images/lamborghini.webp" alt="" /><span>Lamborghini Terzo Millennio</span></td>
             <td><span class="bar-wrap"><span class="bar" style="--w:100%"></span></span>~2,000 hp</td>
             <td>&lt; 2.0s</td>
             <td>250+ mph</td>
@@ -300,7 +311,7 @@
             <td><span class="cat-tag supercar">Supercar</span></td>
           </tr>
           <tr class="spec-row" data-aos>
-            <td class="spec-name"><img src="images/ferrari.jpg" alt="" /><span>Ferrari 296 Speciale</span></td>
+            <td class="spec-name"><img loading="lazy" decoding="async" src="images/ferrari.webp" alt="" /><span>Ferrari 296 Speciale</span></td>
             <td><span class="bar-wrap"><span class="bar" style="--w:88%"></span></span>880 hp</td>
             <td>2.9s</td>
             <td>205 mph</td>
@@ -308,7 +319,7 @@
             <td><span class="cat-tag supercar">Supercar</span></td>
           </tr>
           <tr class="spec-row" data-aos>
-            <td class="spec-name"><img src="images/brabus.jpg" alt="" /><span>Brabus 900</span></td>
+            <td class="spec-name"><img loading="lazy" decoding="async" src="images/brabus.webp" alt="" /><span>Brabus 900</span></td>
             <td><span class="bar-wrap"><span class="bar" style="--w:90%"></span></span>900 hp</td>
             <td>2.9s</td>
             <td>220 mph</td>
@@ -316,7 +327,7 @@
             <td><span class="cat-tag luxury">Luxury</span></td>
           </tr>
           <tr class="spec-row" data-aos>
-            <td class="spec-name"><img src="images/amg.jpg" alt="" /><span>Mercedes-AMG GT R</span></td>
+            <td class="spec-name"><img loading="lazy" decoding="async" src="images/amg.webp" alt="" /><span>Mercedes-AMG GT R</span></td>
             <td><span class="bar-wrap"><span class="bar" style="--w:58%"></span></span>585 hp</td>
             <td>3.6s</td>
             <td>198 mph</td>
@@ -324,7 +335,7 @@
             <td><span class="cat-tag supercar">Supercar</span></td>
           </tr>
           <tr class="spec-row" data-aos>
-            <td class="spec-name"><img src="images/mercedes.jpg" alt="" /><span>Mercedes E 300 AMG</span></td>
+            <td class="spec-name"><img loading="lazy" decoding="async" src="images/mercedes.webp" alt="" /><span>Mercedes E 300 AMG</span></td>
             <td><span class="bar-wrap"><span class="bar" style="--w:26%"></span></span>258 hp</td>
             <td>6.0s</td>
             <td>155 mph</td>
@@ -332,7 +343,7 @@
             <td><span class="cat-tag luxury">Luxury</span></td>
           </tr>
           <tr class="spec-row" data-aos>
-            <td class="spec-name"><img src="images/audi.jpg" alt="" /><span>Audi A3 Sportback</span></td>
+            <td class="spec-name"><img loading="lazy" decoding="async" src="images/audi.webp" alt="" /><span>Audi A3 Sportback</span></td>
             <td><span class="bar-wrap"><span class="bar" style="--w:15%"></span></span>150 hp</td>
             <td>8.4s</td>
             <td>134 mph</td>
@@ -340,7 +351,7 @@
             <td><span class="cat-tag luxury">Luxury</span></td>
           </tr>
           <tr class="spec-row" data-aos>
-            <td class="spec-name"><img src="images/jeep.jpg" alt="" /><span>Jeep Wrangler Rubicon</span></td>
+            <td class="spec-name"><img loading="lazy" decoding="async" src="images/jeep.webp" alt="" /><span>Jeep Wrangler Rubicon</span></td>
             <td><span class="bar-wrap"><span class="bar" style="--w:28%"></span></span>285 hp</td>
             <td>6.8s</td>
             <td>112 mph</td>
@@ -354,9 +365,9 @@
 
   <!-- FULL-BLEED PHOTO STRIP -->
   <section class="photo-strip">
-    <div class="strip-item"><img src="images/amg.jpg" alt="AMG GT R" loading="lazy" /><div class="strip-label">AMG GT R</div></div>
-    <div class="strip-item"><img src="images/jeep.jpg" alt="Jeep Wrangler" loading="lazy" /><div class="strip-label">Wrangler Rubicon</div></div>
-    <div class="strip-item"><img src="images/audi.jpg" alt="Audi A3" loading="lazy" /><div class="strip-label">A3 Sportback</div></div>
+    <div class="strip-item"><img decoding="async" src="images/amg.webp" alt="AMG GT R" loading="lazy" /><div class="strip-label">AMG GT R</div></div>
+    <div class="strip-item"><img decoding="async" src="images/jeep.webp" alt="Jeep Wrangler" loading="lazy" /><div class="strip-label">Wrangler Rubicon</div></div>
+    <div class="strip-item"><img decoding="async" src="images/audi.webp" alt="Audi A3" loading="lazy" /><div class="strip-label">A3 Sportback</div></div>
   </section>
 
   <!-- CONTACT / CTA -->
@@ -454,6 +465,6 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=drive2"></script>
 </body>
 </html>
